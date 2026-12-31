@@ -131,9 +131,9 @@ STREAM008:
   - writer function - feather
 STREAM009: 
   summary: > 
-    As a user, I want to automatically write simulated output in qs format.
+    As a user, I want to automatically write simulated output in qs2 format.
   tests:
-  - writer function - qs
+  - writer function - qs2
 STREAM010: 
   summary: > 
     As a user, I want to automatically write simulated output in rds format.

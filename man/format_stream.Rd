@@ -6,7 +6,7 @@
 \usage{
 format_stream(
   x,
-  type = c("fst", "feather", "parquet", "qs", "rds"),
+  type = c("fst", "feather", "parquet", "qs2", "rds"),
   set_ext = TRUE,
   warn = FALSE
 )
@@ -26,7 +26,7 @@ is set but there is no directory path associated with the \code{file} spot in
 }
 \value{
 \code{x} is returned with a new class attribute reflecting the expected output
-format (\code{fst}, \code{feather} (arrow), \code{parquet} (arrow), \code{qs} or \code{rds}).
+format (\code{fst}, \code{feather} (arrow), \code{parquet} (arrow), \code{qs2} or \code{rds}).
 }
 \description{
 The format is set on the file objects inside the list so that the file

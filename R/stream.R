@@ -75,7 +75,7 @@ is.file_set_item <- function(x) !is.null(attr(x, "file_set_item", exact = TRUE))
 #' Check format status of file set item
 #' 
 #' This can be used to check if a file set item has been assigned an output 
-#' format (e.g. `fst`, `feather`, `parquet`, `qs` or `rds`). If the check returns 
+#' format (e.g. `fst`, `feather`, `parquet`, `qs2` or `rds`). If the check returns 
 #' `FALSE` it would signal that data should be returned rather than calling
 #' [write_stream()].
 #' 
@@ -221,7 +221,7 @@ new_stream.character <- function(x, ...) {
 #' 
 #' @return
 #' `x` is returned with a new class attribute reflecting the expected output
-#' format (`fst`, `feather` (arrow), `parquet` (arrow), `qs` or `rds`).
+#' format (`fst`, `feather` (arrow), `parquet` (arrow), `qs2` or `rds`).
 #' 
 #' @seealso [format_is_set()], [locate_stream()], [ext_stream()], 
 #'          [new_stream()], [file_stream()], [file_set()]
@@ -234,7 +234,7 @@ new_stream.character <- function(x, ...) {
 #' format_is_set(fs[[1]])  
 #'  
 #' @export
-format_stream <- function(x, type = c("fst", "feather", "parquet", "qs", "rds"), 
+format_stream <- function(x, type = c("fst", "feather", "parquet", "qs2", "rds"), 
                           set_ext = TRUE, warn = FALSE) {
   
   if(!is.file_stream(x)) {
@@ -243,7 +243,7 @@ format_stream <- function(x, type = c("fst", "feather", "parquet", "qs", "rds"),
   type <- match.arg(type)
   format <- .pkgenv$stream_format_classes[type]
   if(type=="feather" | type=="parquet") require_arrow()
-  if(type=="qs") require_qs()
+  if(type=="qs2") require_qs2()
   clx <- class(x)
   cl <- c(format, "list")
   cl <- unique(cl)

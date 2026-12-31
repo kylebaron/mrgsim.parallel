@@ -79,8 +79,8 @@ STREAM007,"As a user, I want to automatically write simulated output in fst form
 ",writer function - fst,test-stream.R,test-stream,4,0,FALSE,FALSE,0,4
 STREAM008,"As a user, I want to automatically write simulated output in feather format.
 ",writer function - feather,test-stream.R,test-stream,4,0,FALSE,FALSE,0,4
-STREAM009,"As a user, I want to automatically write simulated output in qs format.
-",writer function - qs,test-stream.R,test-stream,3,0,FALSE,FALSE,0,3
+STREAM009,"As a user, I want to automatically write simulated output in qs2 format.
+",writer function - qs2,test-stream.R,test-stream,3,0,FALSE,FALSE,0,3
 STREAM010,"As a user, I want to automatically write simulated output in rds format.
 ",writer function - rds,test-stream.R,test-stream,2,0,FALSE,FALSE,0,2
 STREAM011,"As a user, I want the locker space automatically reset whenever the file  stream is re-created with the same locker name.
