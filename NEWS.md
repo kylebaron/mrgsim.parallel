@@ -1,5 +1,8 @@
 # mrgsim.parallel (development version)
 
+- Add support for writing output in `qs2` format; support for the `qs` 
+  format has been removed.
+
 # mrgsim.parallel 0.3.0
 
 - Fix anchor links to functions in other packages (#25). 
