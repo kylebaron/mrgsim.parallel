@@ -1,7 +1,7 @@
 #' Writer functions for stream_file objects
 #' 
 #' This function will write out objects that have been assigned a format 
-#' with either [format_stream()] or the `format` argument to [new_stream()].
+#' with either `format_stream()` or the `format` argument to `new_stream()`.
 #' See examples.
 #' 
 #' The default method always returns `FALSE`; other methods which get invoked
@@ -41,19 +41,19 @@
 #' 
 #' list.files(ds)
 #'
-#' @seealso [format_stream()], [ext_stream()], [locate_stream()], [new_stream()],
-#'          [file_stream()]
+#' @seealso `format_stream()`, `ext_stream()`, `locate_stream()`, `new_stream()`,
+#'          `file_stream()`
 #' 
-#' @export
+#' @noRd
 write_stream <- function(x, ...) UseMethod("write_stream")
 
-#' @rdname write_stream
+#' @noRd
 #' @export
 write_stream.default <- function(x, data, ...) {
   return(invisible(FALSE))
 }
 
-#' @rdname write_stream
+#' @noRd
 #' @export
 write_stream.stream_format_fst <- function(x, data, dir = NULL, ...) {
   if(!is.data.frame(data)) stop("`x` must be a data.frame")
@@ -62,7 +62,7 @@ write_stream.stream_format_fst <- function(x, data, dir = NULL, ...) {
   return(invisible(TRUE))
 }
 
-#' @rdname write_stream
+#' @noRd
 #' @export
 write_stream.stream_format_feather <- function(x, data, dir = NULL, ...) {
   if(!is.data.frame(data)) stop("`x` must be a data.frame")
@@ -72,7 +72,7 @@ write_stream.stream_format_feather <- function(x, data, dir = NULL, ...) {
   return(invisible(TRUE))
 }
 
-#' @rdname write_stream
+#' @noRd
 #' @export
 write_stream.stream_format_parquet <- function(x, data, dir = NULL, ...) {
   if(!is.data.frame(data)) stop("`x` must be a data.frame")
@@ -82,7 +82,7 @@ write_stream.stream_format_parquet <- function(x, data, dir = NULL, ...) {
   return(invisible(TRUE))
 }
 
-#' @rdname write_stream
+#' @noRd
 #' @export
 write_stream.stream_format_qs2 <- function(x, data, dir = NULL, ...) {
   require_qs2()
@@ -91,7 +91,7 @@ write_stream.stream_format_qs2 <- function(x, data, dir = NULL, ...) {
   return(invisible(TRUE))
 }
 
-#' @rdname write_stream
+#' @noRd
 #' @export
 write_stream.stream_format_rds <- function(x, data, dir = NULL, ...) {
   file <- write_stream_dir_check(x$file, dir)

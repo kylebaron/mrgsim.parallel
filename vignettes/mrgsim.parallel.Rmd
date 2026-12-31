@@ -217,10 +217,10 @@ sims <- lapply(files, read_fst)
 head(sims[[2]])
 ```
 
-Or use the internalize helper which returns a single data frame by default
+Or bind the chunks into a single data frame
 
 ```{r}
-sims <- internalize_fst(locker)
+sims <- dplyr::bind_rows(sims)
 
 head(sims)
 ```
@@ -237,47 +237,30 @@ out <- bg_mrgsim_d(
   .locker = locker, 
   .cores = 2
 )
-sims <- internalize_fst(locker)
+sims <- dplyr::bind_rows(lapply(list.files(locker, full.names = TRUE), read_fst))
 ```
 
 
-# Tools
+# Chunking data
 
-mrgsim.parallel also provides several tools that can make these workflows
-easier. 
-
-To chunk a data frame by rows, use `chunk_by_row()`
+The simulation functions chunk a data frame for you via the `nchunk` argument. 
+To prepare your own list of chunks, split the data frame with base R 
 
 ```{r}
-data <- data.frame(i = seq(10))
-
-data_list <- chunk_by_row(data, nchunk = 2)
-```
-
-The result is a list of data frames with the corresponding number of chunks
-```{r}
-length(data_list)
-data_list[[2]]
-```
-
-Similarly, use `chunk_by_id()` which will look at a _single_ column and chunk
-based on those values
-
-```{r}
-set.seed(8789)
-
 data <- data.frame(id = c(rep("a", 4), rep("b", 3), rep("c", 2), rep("d", 5)))
 
-data
+data_list <- split(data, data$id %in% c("a", "b"))
 
-data_list <- chunk_by_id(data, id_col = "id", nchunk = 2)
-
-data_list[[2]]
+length(data_list)
 ```
+
+Any list of data frames can be passed in as `data`. 
 
 # File streams
 
-There is another set of tools that help you systematically save large 
-simulation outputs to disk in a format that can be quickly and flexibly 
-read back in later. This workflow is called `file stream` and is described in 
-another vignette.
+The tools for creating and managing file streams and locker directories 
+(`new_stream()`, `write_stream()`, `setup_locker()`, `chunk_by_id()`, 
+`internalize_fst()` and others) have moved to the 
+[paquet](https://github.com/metrumresearchgroup/paquet) package and are no 
+longer exported from mrgsim.parallel. See `NEWS.md` for details. 
+`bg_mrgsim_d()` continues to save simulation chunks to a locker directory.

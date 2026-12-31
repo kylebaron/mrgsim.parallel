@@ -3,6 +3,43 @@
 - Add support for writing output in `qs2` format; support for the `qs` 
   format has been removed.
 
+- The file stream and locker tools are no longer exported; use the 
+  [paquet](https://github.com/metrumresearchgroup/paquet) package instead. 
+  These tools were developed in paquet and are duplicated here; paquet is now 
+  the home for them, and they will be removed from mrgsim.parallel in a 
+  future release once paquet is available on CRAN. The functions are still 
+  present internally so that `bg_mrgsim_d()` works as before, but they are 
+  no longer documented or supported for direct use. The following 
+  functions are affected:
+  
+  - Streams: `new_stream()`, `file_stream()`, `file_set()`, `format_stream()`,
+    `ext_stream()`, `locate_stream()`, `format_is_set()`, `is.stream_format()`,
+    `is.file_stream()`, `is.file_set_item()`, `is.locker_stream()` 
+  - Writing: `write_stream()` and its methods
+  - Lockers: `setup_locker()`, `reset_locker()`, `version_locker()`, 
+    `is_locker_dir()`
+  - Reading `fst` files: `internalize_fst()`, `get_fst()`, `list_fst()`, 
+    `head_fst()`
+  - Chunking data frames: `chunk_by_id()`, `chunk_by_cols()`, `chunk_by_row()`
+  - Other: `temp_ds()`
+  
+  Simulation functions (e.g. `future_mrgsim_d()`, `mc_mrgsim_d()`, 
+  `bg_mrgsim_d()`) still chunk data frames via `nchunk` and still accept a 
+  list of data frames as `data`. To read back `fst` files saved by 
+  `bg_mrgsim_d()`, use `fst::read_fst()` on `list.files(<locker>, full.names = 
+  TRUE)` and bind the results (e.g. with `dplyr::bind_rows()`), or use 
+  `paquet::internalize_fst()`.
+  
+  Be aware that the paquet and mrgsim.parallel versions have diverged: 
+  paquet marks locker directories with `.paquet-locker-dir` (here it is 
+  `.mrgsim-parallel-locker-dir`), paquet names the `qs2` stream format 
+  `qdata` and writes it with `qs2::qd_save()` (here it is `qs2::qs_save()`), 
+  `paquet::internalize_fst()` returns a list rather than a data frame, and 
+  paquet uses `config_locker()` rather than `noreset_locker()`. Lockers and 
+  files created with one package may not be recognized by the other.
+
+- `noreset_locker()` remains exported, as it has no paquet equivalent.
+
 # mrgsim.parallel 0.3.0
 
 - Fix anchor links to functions in other packages (#25). 

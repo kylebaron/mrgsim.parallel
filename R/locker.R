@@ -7,7 +7,7 @@ locker_tag <- function(locker) {
 #' 
 #' @param where The locker location.
 #' 
-#' @export
+#' @noRd
 is_locker_dir <- function(where) {
   file.exists(file.path(where, .locker_file_name))  
 }
@@ -44,7 +44,7 @@ clear_locker <- function(where, locker_path, pattern) {
 
 #' Initialize the locker directory
 #' 
-#' This function is called by [setup_locker()] to initialize and 
+#' This function is called by `setup_locker()` to initialize and 
 #' re-initialize a locker directory. We call it `reset_locker` because it is 
 #' expected that the locker space is created once and then repeatedly 
 #' reset and simulations are run and re-run. 
@@ -62,9 +62,9 @@ clear_locker <- function(where, locker_path, pattern) {
 #' @param pattern A regular expression for finding files to clear from the 
 #' locker directory.
 #' 
-#' @seealso [setup_locker()], [noreset_locker()], [version_locker()]
+#' @seealso `setup_locker()`, [noreset_locker()], `version_locker()`
 #' 
-#' @export
+#' @noRd
 reset_locker <- function(where, pattern = NULL) {
   locker_file <- .locker_file_name
   locker_path <- file.path(where, locker_file)
@@ -110,9 +110,9 @@ reset_locker <- function(where, pattern = NULL) {
 #' x <- setup_locker(tempdir(), tag = "my-sims")
 #' x
 #' 
-#' @seealso [reset_locker()], [noreset_locker()], [version_locker()]
+#' @seealso `reset_locker()`, [noreset_locker()], `version_locker()`
 #' 
-#' @export
+#' @noRd
 setup_locker <- function(where, tag = locker_tag(where)) {
   if(missing(tag)) {
     output_folder <- where
@@ -131,14 +131,12 @@ setup_locker <- function(where, tag = locker_tag(where)) {
 #' 
 #' This function removes the the hidden locker file which designates a directory
 #' as a locker. Once the locker is modified this way, it cannot be reset again 
-#' by calling [setup_locker()] or [new_stream()].
+#' by calling `setup_locker()` or `new_stream()`.
 #' 
 #' @param where The locker location. 
 #' 
 #' @return
 #' A logical value indicating if write ability was successfully revoked. 
-#' 
-#' @seealso [setup_locker()], [reset_locker()], [version_locker()]
 #' 
 #' @export
 noreset_locker <- function(where) {
@@ -182,8 +180,8 @@ noreset_locker <- function(where) {
 #' 
 #' list.files(y, all.files = TRUE)
 #' 
-#' @seealso [reset_locker()], [noreset_locker()], [setup_locker()]
-#' @export
+#' @seealso `reset_locker()`, [noreset_locker()], `setup_locker()`
+#' @noRd
 version_locker <- function(where, version = "save", overwrite = FALSE, 
                            noreset = FALSE) {
   if(!is_locker_dir(where)) {

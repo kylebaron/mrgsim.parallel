@@ -71,7 +71,9 @@ bg_sim_env <- function() {
 #'   .format = "fst"
 #' )
 #' files
-#' sims <- internalize_fst(ds)
+#' sims <- dplyr::bind_rows(
+#'   lapply(list.files(ds, full.names = TRUE), fst::read_fst)
+#' )
 #' head(sims)
 #'   
 #' 
@@ -80,8 +82,7 @@ bg_sim_env <- function() {
 #' get the actual result (see `details`). If a `.locker` path is supplied, 
 #' the simulated data is saved to disk and a list of file names is returned. 
 #' 
-#' @seealso [future_mrgsim_d()], [internalize_fst()], [list_fst()], 
-#' [head_fst()], [setup_locker()]
+#' @seealso [future_mrgsim_d()]
 #' 
 #' @export
 bg_mrgsim_d <- function(mod, data, nchunk = 1,   

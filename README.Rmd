@@ -118,20 +118,17 @@ system.time(ans2 <- mrgsim_ei(mod, dose, idata, output = "df"))
 identical(ans1,ans2)
 ```
 
-## Utility functions 
+## Chunk your own data
 
-You can access the chunking functions for your own parallel workflows
+Any list of data frames can be passed as `data`; use `nchunk` to have the 
+package chunk a data frame by `ID` for you.
 
 ```{r}
 dose <- ev_seq(ev(amt = 100), ev(amt = 50, ii = 12, addl = 2))
 dose <- ev_rep(dose, 1:5)
 
-dose
-
-chunk_by_id(dose, nchunk = 2)
+out <- fu_mrgsim_d(mod, dose, nchunk = 2)
 ```
-
-See also: `chunk_by_row`
 
 ## Do a dry run to check the overhead of parallelization
 
