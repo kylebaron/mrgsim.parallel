@@ -12,22 +12,21 @@ bg_sim_env <- function() {
 #' 
 #' [bg_mrgsim_d()] returns a [processx::process] object (follow that link to 
 #' see a list of methods). You will have to call `process$get_result()` to 
-#' retrieve the result. When an output `.locker` is not specified, simulated 
-#' data are returned; when an output `.locker` is specified, the path to 
-#' the `fst` file on disk is returned.  The `fst` files  should be read with 
-#' [fst::read_fst()]. When the results are not saved to `.locker`, you will 
-#' get a single data frame when `nchunk` is 1 or a list of data frames when 
-#' `nchunk` is greater than 1. It is safest to call [dplyr::bind_rows()] or 
-#' something equivalent on the result if you are expecting data frame.
+#' retrieve the result. You will get a single data frame when `nchunk` is 1 
+#' or a list of data frames when `nchunk` is greater than 1. It is safest to 
+#' call [dplyr::bind_rows()] or something equivalent on the result if you are 
+#' expecting data frame.
+#' 
+#' Saving results to a locker directory with `.locker` and `.tag` is 
+#' deprecated; see the `paquet` package for tools to manage file output.
 #' 
 #' @inheritParams parallel_mrgsim_d
 #' 
 #' @param mod A model object.
 #' @param ... Arguments passed to [mrgsolve::mrgsim()].
-#' @param .locker A directory for saving simulated data; use this to collect 
-#' results from several different runs in a single folder.
-#' @param .tag A name to use for the current run; results are saved under 
-#' `.tag` in `.locker` folder.
+#' @param .locker Deprecated; a directory for saving simulated data. 
+#' @param .tag Deprecated; a name to use for the current run; results are 
+#' saved under `.tag` in `.locker` folder.
 #' @param .format The output format for saving simulations; using format
 #' `fst` will allow saved results to be read with [fst::read_fst()]; using
 #' format `arrow` will allow saved results to be read with 
@@ -61,27 +60,15 @@ bg_sim_env <- function() {
 #'   .wait = TRUE
 #' ) 
 #' process$get_result()
-#'  
-#'  
-#' ds <- file.path(tempdir(), "sims")
-#' files <- bg_mrgsim_d(
-#'   mod, data, carry_out = "dose", 
-#'   .wait = TRUE, 
-#'   .locker = ds,
-#'   .format = "fst"
-#' )
-#' files
-#' sims <- internalize_fst(ds)
-#' head(sims)
 #'   
 #' 
 #' @return 
 #' An `r_process` object; see [callr::r_bg()]. Call `process$get_result()` to 
-#' get the actual result (see `details`). If a `.locker` path is supplied, 
-#' the simulated data is saved to disk and a list of file names is returned. 
+#' get the actual result (see `details`). If a (deprecated) `.locker` path is 
+#' supplied, the simulated data is saved to disk and a list of file names is 
+#' returned. 
 #' 
-#' @seealso [future_mrgsim_d()], [internalize_fst()], [list_fst()], 
-#' [head_fst()], [setup_locker()]
+#' @seealso [future_mrgsim_d()]
 #' 
 #' @export
 bg_mrgsim_d <- function(mod, data, nchunk = 1,   
@@ -92,6 +79,15 @@ bg_mrgsim_d <- function(mod, data, nchunk = 1,
                         .cores = 1, .plan = NULL) {
   
   .format <- match.arg(.format)
+  if(!is.null(.locker) || !is.null(.tag)) {
+    .Deprecated(
+      msg = paste0(
+        "The `.locker` and `.tag` arguments to bg_mrgsim_d() are deprecated ",
+        "and will be removed in a future release; see the paquet package for ", 
+        "tools to manage file output."
+      )
+    )
+  }
   .path <- NULL  
   Plan <- list(workers = .cores)
   create_locker <- is.character(.locker)

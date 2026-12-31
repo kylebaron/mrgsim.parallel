@@ -5,7 +5,7 @@
 #' 
 #' @param path The (full) directory path to search.
 #' 
-#' @export
+#' @noRd
 list_fst <- function(path) {
   list.files(
     path, 
@@ -21,9 +21,9 @@ list_fst <- function(path) {
 #' tibble (`FALSE`).
 #' @param ... Not used.
 #' 
-#' @seealso [list_fst()], [head_fst()]
+#' @seealso `list_fst()`, `head_fst()`
 #' 
-#' @export
+#' @noRd
 internalize_fst <- function(path, .as_list = FALSE, ...) {
   files <- list_fst(path)
   ans <- lapply(files, read_fst)
@@ -32,7 +32,7 @@ internalize_fst <- function(path, .as_list = FALSE, ...) {
   }
   as_tibble(bind_rows(ans), .name_repair = "universal") 
 }
-#' @export
+#' @noRd
 #' @rdname internalize_fst
 get_fst <- internalize_fst
 
@@ -42,9 +42,9 @@ get_fst <- internalize_fst
 #' @param n Number of rows to show.
 #' @param i Which output output chunk to show. 
 #' 
-#' @seealso [get_fst()], [list_fst()]
+#' @seealso `get_fst()`, `list_fst()`
 #' 
-#' @export
+#' @noRd
 head_fst <- function(path, n = 5, i = 1) {
   x <- list_fst(path)
   read_fst(x[i], from = 1, to = n)

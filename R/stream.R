@@ -44,7 +44,7 @@ stream_add_object <- function(stream, object) {
 #' x <- new_stream(2, locker = temp_ds("locker-stream-example"))
 #' is.locker_stream(x)
 #' 
-#' @export
+#' @noRd
 is.locker_stream <- function(x) inherits(x, "locker_stream")
 #' Check if an object inherits from file_stream
 #' 
@@ -57,7 +57,7 @@ is.locker_stream <- function(x) inherits(x, "locker_stream")
 #' x <- new_stream(2)
 #' is.file_stream(x)
 #' 
-#' @export
+#' @noRd
 is.file_stream <- function(x) inherits(x, "file_stream")
 #' Check if an object is a file_set_item
 #' 
@@ -70,49 +70,49 @@ is.file_stream <- function(x) inherits(x, "file_stream")
 #' x <- new_stream(2)
 #' is.file_set_item(x[[2]])
 #' 
-#' @export
+#' @noRd
 is.file_set_item <- function(x) !is.null(attr(x, "file_set_item", exact = TRUE))
 #' Check format status of file set item
 #' 
 #' This can be used to check if a file set item has been assigned an output 
 #' format (e.g. `fst`, `feather`, `parquet`, `qs2` or `rds`). If the check returns 
 #' `FALSE` it would signal that data should be returned rather than calling
-#' [write_stream()].
+#' `write_stream()`.
 #' 
 #' @param x An object, usually a `file_set_item`. 
 #' 
 #' @return 
 #' Logical indicating if `x` inherits from one of the stream format classes. .
 #' 
-#' @export
+#' @noRd
 format_is_set <- function(x) {
   inherits(x, .pkgenv$stream_format_classes)  
 }
 #' @rdname format_is_set
-#' @export
+#' @noRd
 is.stream_format <- format_is_set
 
 #' Create a stream of outputs and inputs
 #' 
 #' By stream we mean a list that pre-specifies the output file names, 
 #' replicate numbers and possibly input objects for a simulation. Passing 
-#' `locker` initiates a call to [setup_locker()], which sets up or resets
+#' `locker` initiates a call to `setup_locker()`, which sets up or resets
 #'  the output directories. 
 #'  
 #'  For the `data.frame` method, the data are chunked into a list by columns 
 #'  listed in `cols`. Ideally, this is a singlel column that operates as 
-#'  a unique `ID` across the data set and is used by [chunk_by_id()] to 
+#'  a unique `ID` across the data set and is used by `chunk_by_id()` to 
 #'  form the chunks. Alternatively, `cols` can be multiple column names which 
 #'  are pasted together to form a unique `ID` that is used for splitting 
-#'  via [chunk_by_cols()].
+#'  via `chunk_by_cols()`.
 #' 
 #' @param x A list or vector to template the stream; for the `numeric` method, 
 #' passing a single number will fill `x` with a sequence of that length.
-#' @param locker Passed to [setup_locker()] as `dir`; important to note that the 
+#' @param locker Passed to `setup_locker()` as `dir`; important to note that the 
 #' directory will be unlinked if it exists and is an established locker 
 #' directory. 
-#' @param format Passed to [format_stream()].
-#' @param ... Additional arguments passed to [file_set()].
+#' @param format Passed to `format_stream()`.
+#' @param ... Additional arguments passed to `file_set()`.
 #' 
 #' @return
 #' A list with the following elements: 
@@ -139,13 +139,13 @@ is.stream_format <- format_is_set
 #' x <- new_stream(3, format = "fst")
 #' format_is_set(x[[2]])
 #' 
-#' @seealso [format_stream()], [locate_stream()], [ext_stream()], [file_stream()], 
-#'          [file_set()]
+#' @seealso `format_stream()`, `locate_stream()`, `ext_stream()`, `file_stream()`, 
+#'          `file_set()`
 #' 
-#' @export
+#' @noRd
 new_stream <- function(x, ...) UseMethod("new_stream")
 
-#' @rdname new_stream
+#' @noRd
 #' @export
 new_stream.list <- function(x, locker = NULL, format = NULL, ...) {
   if(length(x)==0) {
@@ -161,11 +161,7 @@ new_stream.list <- function(x, locker = NULL, format = NULL, ...) {
   ans
 }
 
-#' @inheritParams chunk_data_frame
-#' @param cols The name(s) of the column(s) specifying unique IDs to use to 
-#' split the `data.frame` into chunks; this could be a unique `ID` or a 
-#' combination of columns that when pasted together form a unique ID.
-#' @rdname new_stream
+#' @noRd
 #' @export
 new_stream.data.frame <- function(x, nchunk, cols = "ID", locker = NULL, 
                                   format = NULL, ...) {
@@ -190,7 +186,7 @@ new_stream.data.frame <- function(x, nchunk, cols = "ID", locker = NULL,
   ans
 }
 
-#' @rdname new_stream
+#' @noRd
 #' @export
 new_stream.numeric <- function(x, ...) {
   if(length(x)==1) {
@@ -199,7 +195,7 @@ new_stream.numeric <- function(x, ...) {
   new_stream(as.list(x), ...)
 }
 
-#' @rdname new_stream
+#' @noRd
 #' @export
 new_stream.character <- function(x, ...) {
   new_stream(as.list(x), ...)
@@ -208,7 +204,7 @@ new_stream.character <- function(x, ...) {
 #' Set the format for a stream_file object
 #' 
 #' The format is set on the file objects inside the list so that the file 
-#' object can be used to call a write method. See [write_stream()].
+#' object can be used to call a write method. See `write_stream()`.
 #' 
 #' @param x A `file_stream` object.
 #' @param type The file format type; if `feather` or `parquet` is chosen, then 
@@ -223,8 +219,8 @@ new_stream.character <- function(x, ...) {
 #' `x` is returned with a new class attribute reflecting the expected output
 #' format (`fst`, `feather` (arrow), `parquet` (arrow), `qs2` or `rds`).
 #' 
-#' @seealso [format_is_set()], [locate_stream()], [ext_stream()], 
-#'          [new_stream()], [file_stream()], [file_set()]
+#' @seealso `format_is_set()`, `locate_stream()`, `ext_stream()`, 
+#'          `new_stream()`, `file_stream()`, `file_set()`
 #' 
 #' @examples
 #' fs <- new_stream(2)
@@ -233,7 +229,7 @@ new_stream.character <- function(x, ...) {
 #' 
 #' format_is_set(fs[[1]])  
 #'  
-#' @export
+#' @noRd
 format_stream <- function(x, type = c("fst", "feather", "parquet", "qs2", "rds"), 
                           set_ext = TRUE, warn = FALSE) {
   
@@ -268,22 +264,22 @@ format_stream <- function(x, type = c("fst", "feather", "parquet", "qs2", "rds")
 #' 
 #' When `initialize` is set to `TRUE`, the locker space is initialized **or**
 #' reset. In order to initialize, `where` must not exist or it must have been 
-#' previously set up as locker space. See [setup_locker()] for details.
+#' previously set up as locker space. See `setup_locker()` for details.
 #' 
 #' @param x A `file_stream` object.
 #' @param where The new location. 
 #' @param initialize If `TRUE`, then the `where` directory is passed to a call
-#' to [reset_locker()].
+#' to `reset_locker()`.
 #' 
 #' @examples
 #' x <- new_stream(5)
 #' x <- locate_stream(x, file.path(tempdir(), "foo"))
 #' x[[1]]$file
 #' 
-#' @seealso [format_stream()], [ext_stream()], [new_stream()], [file_stream()], 
-#'          [file_set()]
+#' @seealso `format_stream()`, `ext_stream()`, `new_stream()`, `file_stream()`, 
+#'          `file_set()`
 #' 
-#' @export
+#' @noRd
 locate_stream <- function(x, where, initialize = FALSE) {
   clx <- class(x)
   if(!is.file_stream(x)) {
@@ -310,10 +306,10 @@ locate_stream <- function(x, where, initialize = FALSE) {
 #' x <- ext_stream(x, "feather")
 #' x[[1]]$file
 #' 
-#' @seealso [format_stream()], [locate_stream()], [new_stream()], [file_stream()], 
-#'          [file_set()]
+#' @seealso `format_stream()`, `locate_stream()`, `new_stream()`, `file_stream()`, 
+#'          `file_set()`
 #' 
-#' @export
+#' @noRd
 ext_stream <- function(x, ext) {
   clx <- class(x)
   if(!is.file_stream(x)) {

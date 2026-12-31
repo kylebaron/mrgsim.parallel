@@ -13,8 +13,8 @@ wrap_loadso <- function(mod,fun,...) {
 
 #' Chunk a data frame
 #'
-#' Use [chunk_by_id] to split up a data set by the `ID` column; use
-#' [chunk_by_row] split a data set by rows.
+#' Use `chunk_by_id()` to split up a data set by the `ID` column; use
+#' `chunk_by_row()` split a data set by rows.
 #'
 #' @param data A data frame.
 #' @param nchunk The number of chunks.
@@ -36,7 +36,7 @@ wrap_loadso <- function(mod,fun,...) {
 #' chunk_by_row(x, nchunk = 4)
 #'
 #' @name chunk_data_frame
-#' @export
+#' @noRd
 chunk_by_id <- function(data,nchunk,id_col="ID",mark=NULL) {
   if(!is.data.frame(data)) {
     stop("data argument must be a data.frame",call.=FALSE)  
@@ -65,7 +65,7 @@ chunk_by_id <- function(data,nchunk,id_col="ID",mark=NULL) {
   split.data.frame(data, sp)
 }
 #' @rdname chunk_data_frame
-#' @export
+#' @noRd
 chunk_by_cols <- function(data,nchunk,cols,mark=NULL) {
   if(!is.character(cols)) {
     stop("`cols` must be character.")  
@@ -103,7 +103,7 @@ chunk_by_cols <- function(data,nchunk,cols,mark=NULL) {
 }
 
 #' @rdname chunk_data_frame
-#' @export
+#' @noRd
 chunk_by_row <- function(data,nchunk,mark=NULL) {
   if(!is.data.frame(data)) {
     stop("data argument must be a data.frame",call.=FALSE)  
@@ -156,5 +156,5 @@ fst_installed <- function() requireNamespace("fst")
 #' 
 #' @param tag The dataset subdirectory.
 #' 
-#' @export
+#' @noRd
 temp_ds <- function(tag) file.path(tempdir(), tag)

@@ -191,40 +191,6 @@ length(sims)
 head(sims[[1]])
 ```
 
-For very large simulations, we can write the simulated output to a data
-"locker" on disk and then read it in later.  We'll call the locker `foo` in 
-the `tempdir()`
-
-
-```{r}
-locker <- file.path(tempdir(), "foo")
-
-out <- bg_mrgsim_d(mod, data, .locker = locker, nchunk = 4)
-```
-
-Now, the output isn't simulated data but file names where the data are stored
-
-```{r}
-files <- out$get_result()
-files
-```
-
-We can read the data back in with `fst::read_fst()`
-
-```{r}
-library(fst)
-sims <- lapply(files, read_fst)
-head(sims[[2]])
-```
-
-Or use the internalize helper which returns a single data frame by default
-
-```{r}
-sims <- internalize_fst(locker)
-
-head(sims)
-```
-
 The background workflow simulates each chunk sequentially by default. We can 
 also parallelize this simulation by specifying a `.plan`
 
@@ -234,50 +200,7 @@ out <- bg_mrgsim_d(
   data, 
   nchunk = 4,
   .plan = "multisession", 
-  .locker = locker, 
   .cores = 2
 )
-sims <- internalize_fst(locker)
+sims <- dplyr::bind_rows(out$get_result())
 ```
-
-
-# Tools
-
-mrgsim.parallel also provides several tools that can make these workflows
-easier. 
-
-To chunk a data frame by rows, use `chunk_by_row()`
-
-```{r}
-data <- data.frame(i = seq(10))
-
-data_list <- chunk_by_row(data, nchunk = 2)
-```
-
-The result is a list of data frames with the corresponding number of chunks
-```{r}
-length(data_list)
-data_list[[2]]
-```
-
-Similarly, use `chunk_by_id()` which will look at a _single_ column and chunk
-based on those values
-
-```{r}
-set.seed(8789)
-
-data <- data.frame(id = c(rep("a", 4), rep("b", 3), rep("c", 2), rep("d", 5)))
-
-data
-
-data_list <- chunk_by_id(data, id_col = "id", nchunk = 2)
-
-data_list[[2]]
-```
-
-# File streams
-
-There is another set of tools that help you systematically save large 
-simulation outputs to disk in a format that can be quickly and flexibly 
-read back in later. This workflow is called `file stream` and is described in 
-another vignette.

@@ -24,9 +24,9 @@
 #' x <- file_set(25, ext = ".feather")
 #' x[17]
 #' 
-#' @seealso [setup_locker()]
+#' @seealso `setup_locker()`
 #' 
-#' @export
+#' @noRd
 file_set <- function(n, where = NULL, prefix = NULL, pad = TRUE, sep = "-", 
                      ext = "") {
   if(!(is.numeric(n) && length(n) == 1 && n >= 1)) {
@@ -53,7 +53,7 @@ file_set <- function(n, where = NULL, prefix = NULL, pad = TRUE, sep = "-",
 #' format (e.g. `fst` or `feather`).
 #' 
 #' Pass `locker` to set up locker space for saving outputs; this involves
-#' clearing the `locker` directory (see [setup_locker()] for details). Passing 
+#' clearing the `locker` directory (see `setup_locker()` for details). Passing 
 #' `locker` also sets the path for output files. If you want to set up the path 
 #' for output files without setting up `locker` space, pass `where`. 
 #' 
@@ -64,16 +64,16 @@ file_set <- function(n, where = NULL, prefix = NULL, pad = TRUE, sep = "-",
 #' value greater than or equal to 1.
 #' @param where An optional file path; this is replaced by `locker` if it is 
 #' also passed. 
-#' @param ... Additional arguments passed to [file_set()].
+#' @param ... Additional arguments passed to `file_set()`.
 #' 
 #' @examples
 #' x <- file_stream(3, locker = temp_ds("foo"), format = "fst")
 #' x[[1]]
 #' 
-#' @seealso [format_stream()], [locate_stream()], [ext_stream()], [new_stream()],
-#'          [file_set()]
+#' @seealso `format_stream()`, `locate_stream()`, `ext_stream()`, `new_stream()`,
+#'          `file_set()`
 #' 
-#' @export
+#' @noRd
 file_stream <- function(n, locker = NULL, format = NULL, where = NULL, ...) {
   if(!is.null(locker)) {
     where <- locker  
