@@ -13,3 +13,6 @@ README\.html
 man/figures
 docs
 ^.*\.tar\.gz$
+^inst/maintenance
+^\.positai$
+^\.claude$
