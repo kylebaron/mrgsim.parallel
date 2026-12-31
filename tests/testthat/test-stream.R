@@ -146,13 +146,14 @@ test_that("writer function - fst", {
   )
 })
 
-test_that("writer function - qs", {
-  skip_if_not_installed("qs")
-  expect_true(mrgsim.parallel:::qs_installed())
-  unlink(temp_ds("write/qs"), recursive = TRUE)
-  x <- new_stream(1, locker = temp_ds("write/qs"), format = "qs")
+test_that("writer function - qs2", {
+  skip_if_not_installed("qs2")
+  expect_true(mrgsim.parallel:::qs2_installed())
+  unlink(temp_ds("write/qs2"), recursive = TRUE)
+  x <- new_stream(1, locker = temp_ds("write/qs2"), format = "qs2")
   expect_true(write_stream(x[[1]], mtcars))
-  mt <- qs::qread(x[[1]]$file)
+  expect_match(x[[1]]$file, "\\.qs2$")
+  mt <- qs2::qs_read(x[[1]]$file)
   expect_equivalent(mt, mtcars)
 })
 
