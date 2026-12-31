@@ -191,40 +191,6 @@ length(sims)
 head(sims[[1]])
 ```
 
-For very large simulations, we can write the simulated output to a data
-"locker" on disk and then read it in later.  We'll call the locker `foo` in 
-the `tempdir()`
-
-
-```{r}
-locker <- file.path(tempdir(), "foo")
-
-out <- bg_mrgsim_d(mod, data, .locker = locker, nchunk = 4)
-```
-
-Now, the output isn't simulated data but file names where the data are stored
-
-```{r}
-files <- out$get_result()
-files
-```
-
-We can read the data back in with `fst::read_fst()`
-
-```{r}
-library(fst)
-sims <- lapply(files, read_fst)
-head(sims[[2]])
-```
-
-Or bind the chunks into a single data frame
-
-```{r}
-sims <- dplyr::bind_rows(sims)
-
-head(sims)
-```
-
 The background workflow simulates each chunk sequentially by default. We can 
 also parallelize this simulation by specifying a `.plan`
 
@@ -234,33 +200,7 @@ out <- bg_mrgsim_d(
   data, 
   nchunk = 4,
   .plan = "multisession", 
-  .locker = locker, 
   .cores = 2
 )
-sims <- dplyr::bind_rows(lapply(list.files(locker, full.names = TRUE), read_fst))
+sims <- dplyr::bind_rows(out$get_result())
 ```
-
-
-# Chunking data
-
-The simulation functions chunk a data frame for you via the `nchunk` argument. 
-To prepare your own list of chunks, split the data frame with base R 
-
-```{r}
-data <- data.frame(id = c(rep("a", 4), rep("b", 3), rep("c", 2), rep("d", 5)))
-
-data_list <- split(data, data$id %in% c("a", "b"))
-
-length(data_list)
-```
-
-Any list of data frames can be passed in as `data`. 
-
-# File streams
-
-The tools for creating and managing file streams and locker directories 
-(`new_stream()`, `write_stream()`, `setup_locker()`, `chunk_by_id()`, 
-`internalize_fst()` and others) have moved to the 
-[paquet](https://github.com/metrumresearchgroup/paquet) package and are no 
-longer exported from mrgsim.parallel. See `NEWS.md` for details. 
-`bg_mrgsim_d()` continues to save simulation chunks to a locker directory.

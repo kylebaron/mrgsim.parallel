@@ -13,6 +13,9 @@ noreset_locker(where)
 A logical value indicating if write ability was successfully revoked.
 }
 \description{
+\strong{Deprecated}; see the \code{paquet} package for locker management.
+}
+\details{
 This function removes the the hidden locker file which designates a directory
 as a locker. Once the locker is modified this way, it cannot be reset again
 by calling \code{setup_locker()} or \code{new_stream()}.

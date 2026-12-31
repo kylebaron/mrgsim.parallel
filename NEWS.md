@@ -38,7 +38,14 @@
   paquet uses `config_locker()` rather than `noreset_locker()`. Lockers and 
   files created with one package may not be recognized by the other.
 
-- `noreset_locker()` remains exported, as it has no paquet equivalent.
+- Deprecate the `.locker` and `.tag` arguments to `bg_mrgsim_d()`; a 
+  deprecation warning is issued when either is used. The arguments still work 
+  for now, but will be removed in a future release; see paquet for tools 
+  to manage file output. Documentation and vignette content about locker 
+  directories has been removed.
+
+- Deprecate `noreset_locker()` (still exported, with no paquet equivalent); 
+  a deprecation warning is issued when it is called.
 
 # mrgsim.parallel 0.3.0
 

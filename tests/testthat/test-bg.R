@@ -82,43 +82,47 @@ test_that("bg is same as fg, chunked", {
 })
 
 test_that("bg save results as fst", {
-  locker <- tempdir()
-  ds <- file.path(locker, "A1")
-  if(dir.exists(ds)) unlink(ds, recursive = TRUE)
-  bg <- bg_mrgsim_d(
-    mod, 
-    data, 
-    carry_out = "dose", 
-    outvars = "DV",
-    .wait = TRUE, 
-    .seed = 123256L, 
-    nchunk = 2, 
-    .cores = 1,
-    .locker = ds
-  )
-  sims <- internalize_fst(ds)
-  expect_is(sims, "data.frame")
-  expect_equal(names(sims), c("ID", "time", "dose", "DV"))
-  files <- list.files(ds)
-  expect_equal(files[1:2], c("bg-1-2.fst", "bg-2-2.fst"))
-  files <- list.files(ds, all.files = TRUE, no.. = TRUE)
-  target <- mrgsim.parallel:::.locker_file_name
-  expect_match(files, target, fixed = TRUE, all = FALSE)
-})
-
-test_that("bg error when saving to existing directory", {
-  locker <- tempdir()
-  ds <- file.path(locker, "A1123")
-  if(dir.exists(ds)) unlink(ds, recursive = TRUE)
-  dir.create(ds)
-  expect_error(
+  suppressWarnings({
+    locker <- tempdir()
+    ds <- file.path(locker, "A1")
+    if(dir.exists(ds)) unlink(ds, recursive = TRUE)
     bg <- bg_mrgsim_d(
       mod, 
       data, 
+      carry_out = "dose", 
+      outvars = "DV",
+      .wait = TRUE, 
+      .seed = 123256L, 
+      nchunk = 2, 
+      .cores = 1,
       .locker = ds
-    ), 
-    regexp = "the dataset directory exists"
-  )
+    )
+    sims <- internalize_fst(ds)
+    expect_is(sims, "data.frame")
+    expect_equal(names(sims), c("ID", "time", "dose", "DV"))
+    files <- list.files(ds)
+    expect_equal(files[1:2], c("bg-1-2.fst", "bg-2-2.fst"))
+    files <- list.files(ds, all.files = TRUE, no.. = TRUE)
+    target <- mrgsim.parallel:::.locker_file_name
+    expect_match(files, target, fixed = TRUE, all = FALSE)
+  })
+})
+
+test_that("bg error when saving to existing directory", {
+  suppressWarnings({
+    locker <- tempdir()
+    ds <- file.path(locker, "A1123")
+    if(dir.exists(ds)) unlink(ds, recursive = TRUE)
+    dir.create(ds)
+    expect_error(
+      bg <- bg_mrgsim_d(
+        mod, 
+        data, 
+        .locker = ds
+      ), 
+      regexp = "the dataset directory exists"
+    )
+  })
 })
 
 test_that("bg simulate parallel", {
@@ -136,81 +140,99 @@ test_that("bg simulate parallel", {
 })
 
 test_that("bg locker, no tag", {
-  loc <- file.path(tempdir(), "foo")
-  bg <- bg_mrgsim_d(
-    mod, 
-    data, 
-    .locker = loc,
-    .format = "fst",
-    .wait = TRUE, 
-    .seed = 123256L, 
-    nchunk = 2, 
-    .plan = "sequential"
-  )
-  files <- bg$get_result()
-  expect_equal(
-    clean(dirname(files[[1]])), 
-    clean(file.path(tempdir(), "foo"))
-  )
-  bg2 <- bg_mrgsim_d(
-    mod, 
-    data, 
-    .locker = loc,
-    .format = "fst",
-    .wait = TRUE, 
-    .seed = 123256L, 
-    nchunk = 2, 
-    .plan = "sequential"
-  )
-  files2 <- bg2$get_result()
-  expect_identical(files, files2)
-  unlink(temp_ds("foo"), recursive = TRUE)
+  suppressWarnings({
+    loc <- file.path(tempdir(), "foo")
+    bg <- bg_mrgsim_d(
+      mod, 
+      data, 
+      .locker = loc,
+      .format = "fst",
+      .wait = TRUE, 
+      .seed = 123256L, 
+      nchunk = 2, 
+      .plan = "sequential"
+    )
+    files <- bg$get_result()
+    expect_equal(
+      clean(dirname(files[[1]])), 
+      clean(file.path(tempdir(), "foo"))
+    )
+    bg2 <- bg_mrgsim_d(
+      mod, 
+      data, 
+      .locker = loc,
+      .format = "fst",
+      .wait = TRUE, 
+      .seed = 123256L, 
+      nchunk = 2, 
+      .plan = "sequential"
+    )
+    files2 <- bg2$get_result()
+    expect_identical(files, files2)
+    unlink(temp_ds("foo"), recursive = TRUE)
+  })
 })
 
 test_that("bg locker and tag", {
-  loc <- file.path(tempdir(), "foo")
-  bg <- bg_mrgsim_d(
-    mod, 
-    data, 
-    .locker = loc,
-    .format = "fst",
-    .wait = TRUE, 
-    .seed = 123256L, 
-    nchunk = 2, 
-    .plan = "sequential"
+  suppressWarnings({
+    loc <- file.path(tempdir(), "foo")
+    bg <- bg_mrgsim_d(
+      mod, 
+      data, 
+      .locker = loc,
+      .format = "fst",
+      .wait = TRUE, 
+      .seed = 123256L, 
+      nchunk = 2, 
+      .plan = "sequential"
+    )
+    files <- bg$get_result()[[1]]
+    expect_equal(
+      clean(dirname(files[1])), 
+      clean(file.path(tempdir(), "foo"))
+    )
+    bg <- bg_mrgsim_d(
+      mod, 
+      data, 
+      .locker = loc,
+      .tag = "run2", 
+      .format = "fst",
+      .wait = TRUE, 
+      .seed = 123256L, 
+      nchunk = 2, 
+      .plan = "sequential"
+    )
+    files <- bg$get_result()
+    expect_equal(
+      clean(dirname(files[[1]])), 
+      clean(file.path(tempdir(), "foo", "run2"))
+    )  
+    bg2 <- bg_mrgsim_d(
+      mod, 
+      data, 
+      .locker = loc,
+      .tag = "run2", 
+      .format = "fst",
+      .wait = TRUE, 
+      .seed = 123256L, 
+      nchunk = 2, 
+      .plan = "sequential"
+    )
+    files2 <- bg2$get_result()
+    expect_identical(files, files2)
+  })
+})
+
+test_that("bg .locker and .tag are deprecated", {
+  loc <- file.path(tempdir(), "dep-locker")
+  unlink(loc, recursive = TRUE)
+  expect_warning(
+    bg_mrgsim_d(mod, data, .locker = loc, .wait = TRUE), 
+    regexp = "deprecated"
   )
-  files <- bg$get_result()[[1]]
-  expect_equal(
-    clean(dirname(files[1])), 
-    clean(file.path(tempdir(), "foo"))
+  expect_warning(
+    bg_mrgsim_d(mod, data, .tag = "a", .wait = TRUE), 
+    regexp = "deprecated"
   )
-  bg <- bg_mrgsim_d(
-    mod, 
-    data, 
-    .locker = loc,
-    .tag = "run2", 
-    .format = "fst",
-    .wait = TRUE, 
-    .seed = 123256L, 
-    nchunk = 2, 
-    .plan = "sequential"
-  )
-  files <- bg$get_result()
-  expect_equal(
-    clean(dirname(files[[1]])), 
-    clean(file.path(tempdir(), "foo", "run2"))
-  )  
-  bg2 <- bg_mrgsim_d(
-    mod, 
-    data, 
-    .locker = loc,
-    .tag = "run2", 
-    .format = "fst",
-    .wait = TRUE, 
-    .seed = 123256L, 
-    nchunk = 2, 
-    .plan = "sequential"
-  )
-  files2 <- bg2$get_result()
-  expect_identical(files, files2)
+  unlink(loc, recursive = TRUE)
 })

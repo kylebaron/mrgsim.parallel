@@ -129,6 +129,8 @@ setup_locker <- function(where, tag = locker_tag(where)) {
 
 #' Prohibit a locker space from being reset
 #' 
+#' **Deprecated**; see the `paquet` package for locker management.
+#' 
 #' This function removes the the hidden locker file which designates a directory
 #' as a locker. Once the locker is modified this way, it cannot be reset again 
 #' by calling `setup_locker()` or `new_stream()`.
@@ -140,6 +142,16 @@ setup_locker <- function(where, tag = locker_tag(where)) {
 #' 
 #' @export
 noreset_locker <- function(where) {
+  .Deprecated(
+    msg = paste0(
+      "noreset_locker() is deprecated and will be removed in a future ", 
+      "release; see the paquet package for locker management."
+    )
+  )
+  noreset_locker_impl(where)
+}
+
+noreset_locker_impl <- function(where) {
   locker_file <- file.path(where, .locker_file_name)
   if(!file.exists(locker_file)) {
     stop("`where` does not appear to be a locker.")  
@@ -199,6 +211,6 @@ version_locker <- function(where, version = "save", overwrite = FALSE,
   files <- list.files(where, full.names = TRUE, all.files = TRUE, no..=TRUE)
   ans <- file.copy(files, saved)
   if(!all(ans)) stop("There was a problem copying files to new version.")
-  if(isTRUE(noreset)) noreset_locker(saved)
+  if(isTRUE(noreset)) noreset_locker_impl(saved)
   return(invisible(saved))
 }
